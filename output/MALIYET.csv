@@ -1,0 +1,141 @@
+Adet (kart),Alınacak (yedekli),Değer,Açıklama,Parça No,Footprint,Kaynak,Birim fiyat,Birim TL (vergisiz),Satır TL (vergisiz),Not,Referanslar
+8,8,560u/450V,Elektrolitik kondansatör,Nichicon LGU2W561MELB (560uF 450V snap-in),CP_Radial_D35.0mm_P10.00mm_SnapIn,DIST,16.36 USD,822.16,6577.26,"Rubycon 450VXT, DigiKey €14.65",C51 C52 C53 C54 C55 C56 C57 C58
+16,16,IRFP4468PBF,N-MOSFET 100V TO-247,Infineon IRFP4468PBF (100V 2.6mOhm 195A),TO-247-3_Vertical,TR,309.48 TRY,309.48,4951.68,"Görsü Elektronik, KDV hariç",Q1 Q2 Q3 Q4 Q5 Q6 Q7 Q8 Q9 Q10 Q11 Q12 Q13 Q14 Q15 Q16
+8,8,C6D20065D,SiC Schottky diyot,Wolfspeed C6D20065D (650V 20A SiC Schottky),TO-247-2_Vertical,DIST,8.39 USD,421.51,3372.11,Mouser,D3 D4 D5 D6 D9 D10 D11 D12
+4,4,C3M0025065K,SiC MOSFET TO-247-4,"Wolfspeed C3M0025065K (650V 25mOhm SiC, Kelvin)",TO-247-4_Vertical,DIST,15.04 USD,755.61,3022.44,DigiKey,Q17 Q18 Q19 Q20
+4,4,MGJ2D121505SC,2W izoleli DC-DC +15/-5V (SiC),Murata MGJ2D121505SC,Converter_DCDC_Murata_MGJ2DxxxxxxSC_THT,DIST,8.71 USD,437.59,1750.36,Mouser,PS1 PS2 PS3 PS4
+16,16,1000u/63V,Elektrolitik kondansatör,"Nichicon UHW1J102MHD (low-ESR, 2.9A rpl)",CP_Radial_D18.0mm_P7.50mm,DIST,1.71 USD,85.91,1374.57,Nichicon UHW 10+ (direnc.net genel tip 21 TL),C1 C2 C3 C4 C5 C6 C7 C8 C9 C10 C11 C12 C13 C14 C15 C16
+4,4,AMC1351DWV,İzoleli gerilim yükselteci,"TI AMC1351DWV (±5V giriş, güçlendirilmiş izolasyon)",SOIC-8W_DWV_5.85x7.5mm_P1.27mm,DIST,5.05 USD,253.71,1014.85,DigiKey,U5 U11 U12 U13
+1,1,ACS772LCB-100B,±100A Hall akım sensörü,Allegro ACS772LCB-100B-PFF-T,Allegro_CB_PFF,DIST,15.09 USD,758.12,758.12,DigiKey,U10
+8,8,4.7u/100V,Film kondansatör,EPCOS B32524Q1475 / WIMA MKS4,C_Rect_L26.5mm_W10.5mm_P22.50mm_MKS4,EST,1.50 USD,75.36,602.88,MKS4 / B32524,C19 C20 C21 C22 C35 C36 C37 C38
+2,2,UCC21520DW,İzoleli çift kanal kapı sürücü,TI UCC21520DWR (5.7kVrms güçlendirilmiş),SOIC-16W_7.5x10.3mm_P1.27mm,DIST,4.58 USD,230.10,460.20,DigiKey,U8 U9
+3,3,2.2u/630V,Film DC-link,KEMET C4AQ / WIMA MKP4 2.2uF 630V,C_Rect_L31.5mm_W15.0mm_P27.50mm_MKS4,DIST,2.83 USD,141.98,425.95,"EPCOS B32674, Bürklin €2.53",C93 C94 C95
+1,1,STM32G474RET6,"Cortex-M4F 170MHz, HRTIM 184ps",ST STM32G474RET6,LQFP-64_10x10mm_P0.5mm,DIST,8.32 USD,418.00,418.00,ABD distribütörleri (Özdisan: fiyat sorulmalı),U18
+4,4,UCC27211DDA,120V 4A yarım köprü sürücü,TI UCC27211DDAR,SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm,DIST,1.80 USD,90.43,361.73,Avnet 1.03-2.38 aralığı,U1 U2 U3 U4
+1,1,ESP32-S3-WROOM-1U-N8R8,WiFi/BLE modül,Espressif ESP32-S3-WROOM-1U-N8R8 (harici anten),ESP32-S3-WROOM-1U,DIST,7.20 USD,361.73,361.73,ReelPart,U19
+2,2,LM5164DDA,100V 1A senkron buck,TI LM5164DDAR,SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm,DIST,2.50 USD,125.60,251.20,1.61-3.78 aralığı,U14 U15
+2,2,4.7u/310VAC X2,X2 film,KEMET R46KR447050M1M (X2),C_Rect_L31.5mm_W15.0mm_P27.50mm_MKS4,DIST,2.35 USD,118.04,236.09,"KEMET R46, RS £1.78",C98 C99
+3,4,100n/630V,Kondansatör,,C_1812_4532Metric,EST,0.80 USD,40.19,160.77,tipik distribütör fiyatı,C34 C50 C64
+1,1,CONTACTORS,Çıkış / bypass / ön-şarj kontaktör bobinleri (12V),,"TerminalBlock_Phoenix_MKDS-1,5-6-5.08_1x06_P5.08mm_Horizontal",EST,3.00 USD,150.72,150.72,tipik distribütör fiyatı,J36
+1,1,TPS62130RGT,3A senkron buck,TI TPS62130RGTR,QFN-16-1EP_3x3mm_P0.5mm_EP1.75x1.75mm,EST,2.80 USD,140.67,140.67,,U16
+2,3,1n/1kV,Kondansatör,C0G 1kV 1812,C_1812_4532Metric,EST,0.80 USD,40.19,120.58,tipik distribütör fiyatı,C32 C48
+2,3,2.2n/1kV,Kondansatör,,C_1812_4532Metric,EST,0.80 USD,40.19,120.58,tipik distribütör fiyatı,C33 C49
+2,3,100n/1kV,Kondansatör,,C_1812_4532Metric,EST,0.80 USD,40.19,120.58,tipik distribütör fiyatı,C96 C97
+6,7,22u/25V,Kondansatör,,C_1210_3225Metric,EST,0.30 USD,15.07,105.50,tipik distribütör fiyatı,C67 C68 C125 C126 C130 C131
+2,2,47u,Bobin,Bourns SRR1260-470M,L_Bourns_SRR1260,EST,0.90 USD,45.22,90.43,tipik distribütör fiyatı,L2 L3
+1,1,BMS,"BMS portu (CAN 4/5, RS485 7/8) — Pylontech uyumlu",,RJ45_Amphenol_54602-x08_Horizontal,EST,1.80 USD,90.43,90.43,tipik distribütör fiyatı,J39
+1,1,LNK306DG,LinkSwitch-TN 700V,Power Integrations LNK306DG-TL,SO-8C_PowerIntegrations,DIST,1.78 USD,89.43,89.43,ichome,U6
+1,1,THVD1450DR,RS485 alıcı-verici,TI THVD1450DR,SOIC-8_3.9x4.9mm_P1.27mm,EST,1.60 USD,80.38,80.38,,U22
+1,1,RS485,RS485 Modbus (sayaç / SCADA),,"TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal",EST,1.60 USD,80.38,80.38,tipik distribütör fiyatı,J41
+1,1,SWD,Cortex Debug 10-pin,,PinHeader_2x05_P1.27mm_Vertical_SMD,EST,1.50 USD,75.36,75.36,tipik distribütör fiyatı,J29
+1,1,TCAN1042VDR,CAN FD alıcı-verici,TI TCAN1042VDRQ1,SOIC-8_3.9x4.9mm_P1.27mm,EST,1.30 USD,65.31,65.31,,U21
+4,5,4R7/2W,Direnç,,R_2512_6332Metric,EST,0.25 USD,12.56,62.80,tipik distribütör fiyatı,R24 R27 R50 R53
+4,5,47R/2W,Direnç,,R_2512_6332Metric,EST,0.25 USD,12.56,62.80,tipik distribütör fiyatı,R30 R31 R56 R57
+1,1,GRID_SENSE,"Şebeke/jeneratör algılama girişi (L, N)",,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",EST,1.20 USD,60.29,60.29,tipik distribütör fiyatı,J27
+6,7,10k,Direnç,0.1%,R_0603_1608Metric,EST,0.15 USD,7.54,52.75,tipik distribütör fiyatı,R87 R88 R135 R136 R137 R138
+9,10,10u/25V,Kondansatör,,C_1206_3216Metric,EST,0.10 USD,5.02,50.24,tipik distribütör fiyatı,C73 C74 C77 C78 C84 C85 C88 C89 C134
+1,1,Buzzer 5V,Manyetik buzzer,,Buzzer_12x9.5RM7.6,EST,1.00 USD,50.24,50.24,,BZ1
+1,1,1mH,Bobin,Bourns SRR1260-102M,L_Bourns_SRR1260,EST,0.90 USD,45.22,45.22,tipik distribütör fiyatı,L1
+2,3,2.2u/100V,Kondansatör,,C_1210_3225Metric,EST,0.30 USD,15.07,45.22,tipik distribütör fiyatı,C121 C122
+12,13,499k,Direnç,,R_1206_3216Metric,EST,0.06 USD,3.01,39.19,tipik distribütör fiyatı,R62 R63 R64 R65 R92 R93 R94 R95 R97 R98 R99 R100
+4,5,150k/1W,Direnç,,R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal,EST,0.15 USD,7.54,37.68,tipik distribütör fiyatı,R58 R59 R60 R61
+4,5,20k,Direnç,0.1%,R_0603_1608Metric,EST,0.15 USD,7.54,37.68,tipik distribütör fiyatı,R96 R101 R107 R112
+2,2,2.2n Y1,Y1,Y1 300VAC,C_Disc_D10.5mm_W5.0mm_P10.00mm,EST,0.35 USD,17.58,35.17,,C107 C108
+1,1,S14K275,Varistör 275VAC,EPCOS S14K275,RV_Disc_D12mm_W4.2mm_P7.5mm,EST,0.60 USD,30.14,30.14,,RV1
+1,2,SMBJ64A,Diyot,SMBJ64A TVS,D_SMB,EST,0.30 USD,15.07,30.14,,D15
+1,1,HMI,HMI paneli (I2C LCD + 3 buton),,IDC-Header_2x05_P2.54mm_Vertical,EST,0.60 USD,30.14,30.14,tipik distribütör fiyatı,J42
+16,18,3R3,Direnç,1206 1%,R_1206_3216Metric,EST,0.03 USD,1.51,27.13,tipik distribütör fiyatı,R6 R8 R10 R12 R14 R16 R18 R20 R32 R34 R36 R38 R40 R42 R44 R46
+8,9,1M,Direnç,,R_1206_3216Metric,EST,0.06 USD,3.01,27.13,tipik distribütör fiyatı,R103 R104 R105 R106 R108 R109 R110 R111
+47,52,10k,Direnç,,R_0603_1608Metric,EST,0.01 USD,0.50,26.12,tipik distribütör fiyatı,R2 R3 R7 R9 R11 R13 R15 R17 R19 R21 R22 R23 R25 R26 R33 R35 R37 R39 R41 R43 R45 R47 R48 R49 R51 R52 R73 R75 R77 R78 R80 R82 R84 R85 R86 R115 R118 R120 R123 R128 R133 R134 R139 R142 R148 R149 R155
+4,5,1u/100V,Kondansatör,X7R 100V (bootstrap),C_1206_3216Metric,EST,0.10 USD,5.02,25.12,tipik distribütör fiyatı,C25 C29 C41 C45
+4,5,4.7n/200V,Kondansatör,,C_1206_3216Metric,EST,0.10 USD,5.02,25.12,tipik distribütör fiyatı,C26 C30 C42 C46
+1,1,2.2u,Bobin,Bourns SRN8040TA-2R2,L_Bourns_SRN8040TA,EST,0.50 USD,25.12,25.12,tipik distribütör fiyatı,L4
+4,5,22u,Kondansatör,,C_1206_3216Metric,EST,0.10 USD,5.02,25.12,tipik distribütör fiyatı,C135 C136 C138 C157
+1,1,USB-C,USB Type-C 2.0,,USB_C_Receptacle_HRO_TYPE-C-31-M-12,EST,0.50 USD,25.12,25.12,tipik distribütör fiyatı,J37
+6,6,AO3400A,N-MOSFET 30V 5.7A,AO3400A,SOT-23,EST,0.08 USD,4.02,24.12,,Q21 Q22 Q23 Q24 Q25 Q26
+39,43,100n,Kondansatör,,C_0603_1608Metric,EST,0.01 USD,0.50,21.60,tipik distribütör fiyatı,C17 C24 C28 C40 C44 C60 C62 C65 C71 C76 C80 C82 C87 C91 C100 C102 C103 C105 C111 C113 C117 C119 C139 C141 C142 C143 C144 C145 C147 C149 C152 C153 C154 C155 C156 C158 C160 C161 C162
+1,1,1A,SMD sigorta,Littelfuse 0466001 (63V),Fuse_1206_3216Metric,EST,0.40 USD,20.10,20.10,tipik distribütör fiyatı,F1
+1,1,8MHz,Kristal 8MHz,ABM8-8.000MHZ-B2-T,Crystal_SMD_3225-4Pin_3.2x2.5mm,EST,0.35 USD,17.58,17.58,,Y1
+3,4,SS16,Diyot,,D_SMA,EST,0.08 USD,4.02,16.08,tipik distribütör fiyatı,D20 D21 D22
+1,2,20k,Direnç,0.1% 25ppm,R_0603_1608Metric,EST,0.15 USD,7.54,15.07,tipik distribütör fiyatı,R66
+1,2,10R/fusible,Direnç,Fusible flameproof 1W,R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal,EST,0.15 USD,7.54,15.07,tipik distribütör fiyatı,R68
+2,3,1u/100V,Kondansatör,,C_1206_3216Metric,EST,0.10 USD,5.02,15.07,tipik distribütör fiyatı,C127 C132
+1,1,USBLC6-2SC6,USB ESD,ST USBLC6-2SC6,SOT-23-6,EST,0.30 USD,15.07,15.07,,U20
+1,1,PESD2CAN,CAN ESD,Nexperia PESD2CAN,SOT-23,EST,0.30 USD,15.07,15.07,,D25
+1,1,SM712,RS485 TVS,Semtech SM712,SOT-23,EST,0.30 USD,15.07,15.07,,D26
+6,7,1u/25V,Kondansatör,,C_0805_2012Metric,EST,0.04 USD,2.01,14.07,tipik distribütör fiyatı,C23 C27 C39 C43 C81 C92
+1,1,RUN,Buton,,SW_SPST_TL3342,EST,0.25 USD,12.56,12.56,tipik distribütör fiyatı,SW1
+1,1,ESP_RST,Buton,,SW_SPST_TL3342,EST,0.25 USD,12.56,12.56,tipik distribütör fiyatı,SW2
+1,1,ESP_BOOT,Buton,,SW_SPST_TL3342,EST,0.25 USD,12.56,12.56,tipik distribütör fiyatı,SW3
+1,1,IBAT_HALL,Harici Hall akım sensörü (LEM HTFS 400-P),,JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,EST,0.20 USD,10.05,10.05,tipik distribütör fiyatı,J5
+4,4,BAT54S,Çift Schottky,BAT54S,SOT-23,EST,0.05 USD,2.51,10.05,,D1 D2 D7 D8
+1,2,US1M,Diyot,US1M 1000V 1A ultrafast,D_SMB,EST,0.10 USD,5.02,10.05,,D13
+1,1,L78L05ACU,5V 100mA LDO,ST L78L05ACUTR,SOT-89-3,EST,0.20 USD,10.05,10.05,,U7
+4,5,1u/50V,Kondansatör,,C_0805_2012Metric,EST,0.04 USD,2.01,10.05,tipik distribütör fiyatı,C75 C79 C86 C90
+1,1,FAN1,4-pin PWM fan,,JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,EST,0.20 USD,10.05,10.05,tipik distribütör fiyatı,J34
+1,1,FAN2,4-pin PWM fan,,JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,EST,0.20 USD,10.05,10.05,tipik distribütör fiyatı,J35
+1,2,SS14,Diyot,,D_SMA,EST,0.08 USD,4.02,8.04,tipik distribütör fiyatı,D24
+1,1,CT_A,Primer akım trafosu A (1:100),,JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,EST,0.15 USD,7.54,7.54,tipik distribütör fiyatı,J8
+1,1,CT_B,Primer akım trafosu B (1:100),,JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,EST,0.15 USD,7.54,7.54,tipik distribütör fiyatı,J15
+4,5,4R7,Direnç,,R_1206_3216Metric,EST,0.03 USD,1.51,7.54,tipik distribütör fiyatı,R72 R74 R79 R81
+1,1,ON/OFF,Uzak açma/kapama anahtarı,,JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,EST,0.15 USD,7.54,7.54,tipik distribütör fiyatı,J28
+1,1,AMS1117-3.3,3.3V 1A LDO,AMS1117-3.3,SOT-223-3_TabPin2,EST,0.15 USD,7.54,7.54,,U17
+1,1,NTC1,NTC DC-DC soğutucu,,JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,EST,0.15 USD,7.54,7.54,tipik distribütör fiyatı,J30
+1,1,NTC2,NTC inverter soğutucu,,JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,EST,0.15 USD,7.54,7.54,tipik distribütör fiyatı,J31
+1,1,NTC3,NTC trafo,,JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,EST,0.15 USD,7.54,7.54,tipik distribütör fiyatı,J32
+1,1,NTC4,NTC ortam,,JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,EST,0.15 USD,7.54,7.54,tipik distribütör fiyatı,J33
+13,14,1n,Kondansatör,,C_0603_1608Metric,EST,0.01 USD,0.50,7.03,tipik distribütör fiyatı,C18 C31 C47 C59 C63 C101 C106 C109 C110 C114 C115 C116 C120
+12,13,100k,Direnç,,R_0603_1608Metric,EST,0.01 USD,0.50,6.53,tipik distribütör fiyatı,R114 R116 R119 R121 R125 R126 R141 R144 R145 R146 R147 R162
+11,12,1u,Kondansatör,,C_0603_1608Metric,EST,0.01 USD,0.50,6.03,tipik distribütör fiyatı,C61 C69 C70 C72 C83 C104 C112 C118 C140 C148 C159
+10,11,1k,Direnç,,R_0603_1608Metric,EST,0.01 USD,0.50,5.53,tipik distribütör fiyatı,R89 R90 R130 R131 R132 R140 R143 R150 R151 R152
+1,2,600R@100M,Bobin,BLM18PG601,L_0603_1608Metric,EST,0.05 USD,2.51,5.02,tipik distribütör fiyatı,L5
+1,1,CAN_TERM,Sonlandırma jumper,,PinHeader_1x02_P2.54mm_Vertical,EST,0.10 USD,5.02,5.02,tipik distribütör fiyatı,J38
+1,1,485_TERM,Sonlandırma jumper,,PinHeader_1x02_P2.54mm_Vertical,EST,0.10 USD,5.02,5.02,tipik distribütör fiyatı,J40
+2,3,1N4148W,Diyot,,D_SOD-123,EST,0.03 USD,1.51,4.52,tipik distribütör fiyatı,D14 D27
+2,3,120R,Direnç,,R_1206_3216Metric,EST,0.03 USD,1.51,4.52,tipik distribütör fiyatı,R156 R159
+1,2,10u/25V,Kondansatör,,C_0805_2012Metric,EST,0.04 USD,2.01,4.02,tipik distribütör fiyatı,C66
+1,2,10u,Kondansatör,,C_0805_2012Metric,EST,0.04 USD,2.01,4.02,tipik distribütör fiyatı,C137
+1,2,4.7u,Kondansatör,,C_0805_2012Metric,EST,0.04 USD,2.01,4.02,tipik distribütör fiyatı,C146
+6,7,100R,Direnç,,R_0603_1608Metric,EST,0.01 USD,0.50,3.52,tipik distribütör fiyatı,R29 R55 R67 R91 R102 R113
+1,2,200k,Direnç,,R_1206_3216Metric,EST,0.03 USD,1.51,3.01,tipik distribütör fiyatı,R1
+1,2,PWR,LED yeşil,,LED_0603_1608Metric,EST,0.03 USD,1.51,3.01,tipik distribütör fiyatı,D16
+1,2,LED_RUN,LED yeşil,,LED_0603_1608Metric,EST,0.03 USD,1.51,3.01,tipik distribütör fiyatı,D17
+1,2,LED_FLT,LED kırmızı,,LED_0603_1608Metric,EST,0.03 USD,1.51,3.01,tipik distribütör fiyatı,D18
+1,2,LED_GRID,LED sarı,,LED_0603_1608Metric,EST,0.03 USD,1.51,3.01,tipik distribütör fiyatı,D19
+1,2,WIFI,LED mavi,,LED_0603_1608Metric,EST,0.03 USD,1.51,3.01,tipik distribütör fiyatı,D23
+3,4,20k,Direnç,,R_0603_1608Metric,EST,0.01 USD,0.50,2.01,tipik distribütör fiyatı,R4 R76 R83
+2,3,10R,Direnç,burden 1%,R_0603_1608Metric,EST,0.01 USD,0.50,1.51,tipik distribütör fiyatı,R28 R54
+2,3,2k2,Direnç,,R_0603_1608Metric,EST,0.01 USD,0.50,1.51,tipik distribütör fiyatı,R71 R127
+2,3,2.2n,Kondansatör,,C_0603_1608Metric,EST,0.01 USD,0.50,1.51,tipik distribütör fiyatı,C123 C128
+2,3,10n,Kondansatör,,C_0603_1608Metric,EST,0.01 USD,0.50,1.51,tipik distribütör fiyatı,C124 C129
+2,3,86k6,Direnç,,R_0603_1608Metric,EST,0.01 USD,0.50,1.51,tipik distribütör fiyatı,R117 R122
+2,3,10p,Kondansatör,,C_0603_1608Metric,EST,0.01 USD,0.50,1.51,tipik distribütör fiyatı,C150 C151
+2,3,5k1,Direnç,,R_0603_1608Metric,EST,0.01 USD,0.50,1.51,tipik distribütör fiyatı,R153 R154
+2,3,680R,Direnç,,R_0603_1608Metric,EST,0.01 USD,0.50,1.51,tipik distribütör fiyatı,R157 R158
+2,3,4k7,Direnç,,R_0603_1608Metric,EST,0.01 USD,0.50,1.51,tipik distribütör fiyatı,R160 R161
+1,2,13k,Direnç,,R_0603_1608Metric,EST,0.01 USD,0.50,1.00,tipik distribütör fiyatı,R69
+1,2,2k05,Direnç,,R_0603_1608Metric,EST,0.01 USD,0.50,1.00,tipik distribütör fiyatı,R70
+1,2,536k,Direnç,,R_0603_1608Metric,EST,0.01 USD,0.50,1.00,tipik distribütör fiyatı,R124
+1,2,3.3n,Kondansatör,,C_0603_1608Metric,EST,0.01 USD,0.50,1.00,tipik distribütör fiyatı,C133
+1,2,0R,Direnç,,R_0603_1608Metric,EST,0.01 USD,0.50,1.00,tipik distribütör fiyatı,R129
+2,2,BAT+,Akü + (B köprüsü) M8 bara bağlantısı,,MountingHole_8.4mm_M8_Pad,-,0.00 USD,0.00,0.00,PCB pedi (donanım mekanik kalemde),J1 J4
+2,2,GND,Akü - (B köprüsü) M8 bara bağlantısı,,MountingHole_8.4mm_M8_Pad,-,0.00 USD,0.00,0.00,PCB pedi (donanım mekanik kalemde),J2 J3
+1,1,PA_SW1,Trafo A primer uç 1 (M6),,MountingHole_6.4mm_M6_Pad,-,0.00 USD,0.00,0.00,PCB pedi (donanım mekanik kalemde),J6
+1,1,PA_SW2,Trafo A primer uç 2 (M6),,MountingHole_6.4mm_M6_Pad,-,0.00 USD,0.00,0.00,PCB pedi (donanım mekanik kalemde),J7
+1,1,HTA_1,Trafo A sekonder uç 1 (M5),,MountingHole_5.3mm_M5_Pad,-,0.00 USD,0.00,0.00,PCB pedi (donanım mekanik kalemde),J9
+1,1,HTA_2,Trafo A sekonder uç 2 (M5),,MountingHole_5.3mm_M5_Pad,-,0.00 USD,0.00,0.00,PCB pedi (donanım mekanik kalemde),J10
+1,1,HVB_RA,Çıkış şoku A giriş (M5) — 150uH/15A kart dışı,,MountingHole_5.3mm_M5_Pad,-,0.00 USD,0.00,0.00,PCB pedi (donanım mekanik kalemde),J11
+2,2,HVB_BUS,Çıkış şoku A çıkış -> 400V bara (M5),,MountingHole_5.3mm_M5_Pad,-,0.00 USD,0.00,0.00,PCB pedi (donanım mekanik kalemde),J12 J19
+1,1,PB_SW1,Trafo B primer uç 1 (M6),,MountingHole_6.4mm_M6_Pad,-,0.00 USD,0.00,0.00,PCB pedi (donanım mekanik kalemde),J13
+1,1,PB_SW2,Trafo B primer uç 2 (M6),,MountingHole_6.4mm_M6_Pad,-,0.00 USD,0.00,0.00,PCB pedi (donanım mekanik kalemde),J14
+1,1,HTB_1,Trafo B sekonder uç 1 (M5),,MountingHole_5.3mm_M5_Pad,-,0.00 USD,0.00,0.00,PCB pedi (donanım mekanik kalemde),J16
+1,1,HTB_2,Trafo B sekonder uç 2 (M5),,MountingHole_5.3mm_M5_Pad,-,0.00 USD,0.00,0.00,PCB pedi (donanım mekanik kalemde),J17
+1,1,HVB_RB,Çıkış şoku B giriş (M5) — 150uH/15A kart dışı,,MountingHole_5.3mm_M5_Pad,-,0.00 USD,0.00,0.00,PCB pedi (donanım mekanik kalemde),J18
+1,1,HS1_SW,Çıkış şoku L1 giriş (köprü kolu 1),,MountingHole_5.3mm_M5_Pad,-,0.00 USD,0.00,0.00,PCB pedi (donanım mekanik kalemde),J20
+1,1,ACO_L,Çıkış şoku L1 çıkış (faz),,MountingHole_5.3mm_M5_Pad,-,0.00 USD,0.00,0.00,PCB pedi (donanım mekanik kalemde),J21
+1,1,HS2_SW,Çıkış şoku L2 giriş (köprü kolu 2),,MountingHole_5.3mm_M5_Pad,-,0.00 USD,0.00,0.00,PCB pedi (donanım mekanik kalemde),J22
+1,1,ACO_N,Çıkış şoku L2 çıkış (nötr),,MountingHole_5.3mm_M5_Pad,-,0.00 USD,0.00,0.00,PCB pedi (donanım mekanik kalemde),J23
+1,1,ACO_LS,AC çıkış L (230V) — harici çıkış kontaktörüne,,MountingHole_6.4mm_M6_Pad,-,0.00 USD,0.00,0.00,PCB pedi (donanım mekanik kalemde),J24
+1,1,ACO_N,AC çıkış N,,MountingHole_6.4mm_M6_Pad,-,0.00 USD,0.00,0.00,PCB pedi (donanım mekanik kalemde),J25
+1,1,PE,PE koruma toprağı (şasi),,MountingHole_6.4mm_M6_Pad,-,0.00 USD,0.00,0.00,PCB pedi (donanım mekanik kalemde),J26
+3,3,M3 PE,Montaj deliği (PE),,MountingHole_3.2mm_M3_Pad,-,0.00 USD,0.00,0.00,PCB pedi (donanım mekanik kalemde),H4 H5 H6

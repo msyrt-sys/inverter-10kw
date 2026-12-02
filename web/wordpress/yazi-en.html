@@ -1,0 +1,214 @@
+<!-- wp:paragraph -->
+<p><a href="/10-kw-saf-sinus-akilli-inverter/">🇹🇷 Türkçe sürüm →</a></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>I designed the power and control board of a 10 kW inverter from scratch: it turns a 48 V battery into 230 V / 50 Hz pure sine output and can be monitored over WiFi. Below are the schematic, the 4-layer PCB, the isolation rules, Gerber files and a cost breakdown with Turkish prices; all KiCad files are downloadable.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"style":{"color":{"background":"#fdecea"}}} -->
+<p class="has-background" style="background-color:#fdecea"><strong>⚠️ Safety warning:</strong> This board carries 400 V DC and 230 V AC, both lethal. The 48 V side can deliver hundreds of amps into a short. This is an <strong>engineering draft (rev 0.1)</strong>, not ready for production. Do not build it without high-voltage experience.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"sizeSlug":"full","linkDestination":"media"} -->
+<figure class="wp-block-image size-full"><a href="/wp-content/uploads/inverter10k/blok-semasi-en.png"><img src="/wp-content/uploads/inverter10k/blok-semasi-en.png" alt="Block diagram: green is the touch-safe 48 V side, red is the 400 V / 230 V side."/></a><figcaption class="wp-element-caption">Block diagram: green is the touch-safe 48 V side, red is the 400 V / 230 V side.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":2} -->
+<h2 class="wp-block-heading">Specifications</h2>
+<!-- /wp:heading -->
+
+<!-- wp:table {"className":"is-style-stripes"} -->
+<figure class="wp-block-table is-style-stripes"><table><tbody><tr><td>Continuous output power</td><td>10 kW</td></tr><tr><td>Output</td><td>230 V AC ±2 %, 50 Hz, THD &lt; 3 %</td></tr><tr><td>DC input</td><td>48 V LiFePO4 (16S), 42–58.4 V</td></tr><tr><td>Max. input current</td><td>≈ 256 A</td></tr><tr><td>Target efficiency</td><td>93 %</td></tr><tr><td>Isolation</td><td>Reinforced insulation between battery and 400 V side</td></tr><tr><td>Control</td><td>STM32G474 (HRTIM, 184 ps PWM resolution)</td></tr><tr><td>Smart interface</td><td>ESP32-S3: WiFi, BLE, over-the-air updates</td></tr><tr><td>Communication</td><td>CAN (BMS), RS485 Modbus, USB-C, LCD + button panel</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:heading {"level":2} -->
+<h2 class="wp-block-heading">Architecture</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Two 5 kW phase-shifted full-bridge (PSFB) DC-DC converters step the battery voltage up to a 400 V DC bus through high-frequency transformers. A SiC MOSFET full bridge then synthesises the sine wave with 20 kHz unipolar SPWM, cleaned up by an LC filter. Only the transformers, the isolated gate drivers (UCC21520) and the isolated sensing amplifiers (AMC1351) cross between the battery side (SELV) and the high-voltage side.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":2} -->
+<h2 class="wp-block-heading">PCB</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>420 × 250 mm, 4 layers (3 oz outer, 2 oz inner recommended), 463 parts</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Left half, battery side: 16× IRFP4468 MOSFETs, 16× 1000 µF, STM32 + ESP32 control area</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Right half, high voltage: 8× 560 µF / 450 V bus, SiC rectifiers and SiC inverter bridge</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Milled isolation barrier in the middle: ≥ 6.4 mm clearance, ≥ 8 mm creepage</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Power currents flow through copper zones; signals were auto-routed with Freerouting</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:image {"sizeSlug":"full","linkDestination":"media"} -->
+<figure class="wp-block-image size-full"><a href="/wp-content/uploads/inverter10k/pcb-ust-katman.jpg"><img src="/wp-content/uploads/inverter10k/pcb-ust-katman.jpg" alt="Top layer (F.Cu): wide copper zones on the left carry battery current and switch nodes; 400 V bus on the right."/></a><figcaption class="wp-element-caption">Top layer (F.Cu): wide copper zones on the left carry battery current and switch nodes; 400 V bus on the right.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:gallery {"columns":2,"imageCrop":false,"linkTo":"media"} -->
+<figure class="wp-block-gallery has-nested-images columns-2"><!-- wp:image {"sizeSlug":"large","linkDestination":"media"} -->
+<figure class="wp-block-image size-large"><a href="/wp-content/uploads/inverter10k/pcb-alt-katman.jpg"><img src="/wp-content/uploads/inverter10k/pcb-alt-katman.jpg" alt="Bottom layer (B.Cu)"/></a><figcaption class="wp-element-caption">Bottom layer (B.Cu)</figcaption></figure>
+<!-- /wp:image -->
+<!-- wp:image {"sizeSlug":"large","linkDestination":"media"} -->
+<figure class="wp-block-image size-large"><a href="/wp-content/uploads/inverter10k/pcb-ic-katman-1.jpg"><img src="/wp-content/uploads/inverter10k/pcb-ic-katman-1.jpg" alt="Inner layer 1: GND / HVG_GND planes"/></a><figcaption class="wp-element-caption">Inner layer 1: GND / HVG_GND planes</figcaption></figure>
+<!-- /wp:image -->
+<!-- wp:image {"sizeSlug":"large","linkDestination":"media"} -->
+<figure class="wp-block-image size-large"><a href="/wp-content/uploads/inverter10k/pcb-ic-katman-2.jpg"><img src="/wp-content/uploads/inverter10k/pcb-ic-katman-2.jpg" alt="Inner layer 2: BAT+ / +3V3 / 400 V bus"/></a><figcaption class="wp-element-caption">Inner layer 2: BAT+ / +3V3 / 400 V bus</figcaption></figure>
+<!-- /wp:image -->
+<!-- wp:image {"sizeSlug":"large","linkDestination":"media"} -->
+<figure class="wp-block-image size-large"><a href="/wp-content/uploads/inverter10k/pcb-detay-izolasyon.jpg"><img src="/wp-content/uploads/inverter10k/pcb-detay-izolasyon.jpg" alt="Isolation barrier: UCC21520 and AMC1351 straddle the slot"/></a><figcaption class="wp-element-caption">Isolation barrier: UCC21520 and AMC1351 straddle the slot</figcaption></figure>
+<!-- /wp:image -->
+<!-- wp:image {"sizeSlug":"large","linkDestination":"media"} -->
+<figure class="wp-block-image size-large"><a href="/wp-content/uploads/inverter10k/pcb-detay-kontrol.jpg"><img src="/wp-content/uploads/inverter10k/pcb-detay-kontrol.jpg" alt="Control area and connectors"/></a><figcaption class="wp-element-caption">Control area and connectors</figcaption></figure>
+<!-- /wp:image --></figure>
+<!-- /wp:gallery -->
+
+<!-- wp:heading {"level":2} -->
+<h2 class="wp-block-heading">Schematic</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The schematic has 9 hierarchical sheets. Its netlist is identical to the PCB's (checked automatically).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:gallery {"columns":2,"imageCrop":false,"linkTo":"media"} -->
+<figure class="wp-block-gallery has-nested-images columns-2"><!-- wp:image {"sizeSlug":"large","linkDestination":"media"} -->
+<figure class="wp-block-image size-large"><a href="/wp-content/uploads/inverter10k/sema-kok.jpg"><img src="/wp-content/uploads/inverter10k/sema-kok.jpg" alt="Root sheet"/></a><figcaption class="wp-element-caption">Root sheet</figcaption></figure>
+<!-- /wp:image -->
+<!-- wp:image {"sizeSlug":"large","linkDestination":"media"} -->
+<figure class="wp-block-image size-large"><a href="/wp-content/uploads/inverter10k/sema-dcdc-a.jpg"><img src="/wp-content/uploads/inverter10k/sema-dcdc-a.jpg" alt="DC-DC A (PSFB)"/></a><figcaption class="wp-element-caption">DC-DC A (PSFB)</figcaption></figure>
+<!-- /wp:image -->
+<!-- wp:image {"sizeSlug":"large","linkDestination":"media"} -->
+<figure class="wp-block-image size-large"><a href="/wp-content/uploads/inverter10k/sema-sic-inverter.jpg"><img src="/wp-content/uploads/inverter10k/sema-sic-inverter.jpg" alt="SiC inverter bridge"/></a><figcaption class="wp-element-caption">SiC inverter bridge</figcaption></figure>
+<!-- /wp:image -->
+<!-- wp:image {"sizeSlug":"large","linkDestination":"media"} -->
+<figure class="wp-block-image size-large"><a href="/wp-content/uploads/inverter10k/sema-stm32.jpg"><img src="/wp-content/uploads/inverter10k/sema-stm32.jpg" alt="STM32G474 control"/></a><figcaption class="wp-element-caption">STM32G474 control</figcaption></figure>
+<!-- /wp:image --></figure>
+<!-- /wp:gallery -->
+
+<!-- wp:heading {"level":2} -->
+<h2 class="wp-block-heading">How it was designed</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The whole design lives in one Python file (<code>design.py</code>) as netlist plus placement; the schematic, PCB, BOM and cost table are generated from it. Custom KiCad DRC rules enforce the isolation. Freerouting routed the signals, and any trace that broke our rules was removed automatically.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>Technical details: power stage numbers</summary><!-- wp:table {"className":"is-style-stripes"} -->
+<figure class="wp-block-table is-style-stripes"><table><thead><tr><th>Quantity</th><th>Value</th></tr></thead><tbody><tr><td>RMS current per DC-DC MOSFET</td><td>≈ 45 A → ≈ 9 W conduction loss</td></tr><tr><td>Transformer ratio</td><td>400 / (42 × 0.86) ≈ 11 → 2:22 turns, PQ65/50 N97</td></tr><tr><td>Bus ripple (100 Hz)</td><td>ΔV ≈ 17.8 V (4.4 %)</td></tr><tr><td>Inverter output current</td><td>43.5 A RMS, 61.5 A peak</td></tr><tr><td>LC filter</td><td>f<sub>c</sub> ≈ 1.84 kHz, ripple ≈ 3.1 A<sub>pp</sub></td></tr><tr><td>SiC conduction loss</td><td>≈ 33 W per switch (15 mΩ part recommended)</td></tr></tbody></table></figure>
+<!-- /wp:table --></details>
+<!-- /wp:details -->
+
+<!-- wp:heading {"level":2} -->
+<h2 class="wp-block-heading">Status and verification</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>✅ Isolation and clearance DRC: <strong>0 violations</strong></li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>✅ Schematic and PCB netlists match exactly</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>🟡 ≈ 83 % of connections routed; 120 still need manual routing</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>🟡 IC pinouts were entered from memory and must be checked against datasheets</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>❌ Magnetics design, thermal tests, firmware and safety tests not done yet</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading {"level":2} -->
+<h2 class="wp-block-heading">Cost (Turkey, November 2026)</h2>
+<!-- /wp:heading -->
+
+<!-- wp:table {"className":"is-style-stripes"} -->
+<figure class="wp-block-table is-style-stripes"><table><thead><tr><th>Item</th><th>TRY</th></tr></thead><tbody><tr><td>On-board parts (incl. VAT, duty, customs broker)</td><td>≈ 39.129</td></tr><tr><td>PCB fabrication (4 layers, 5 pcs)</td><td>≈ 18,000 – 30,000</td></tr><tr><td>Off-board: transformers, chokes, heatsinks, contactors, enclosure</td><td>≈ 30,000 – 45,000</td></tr><tr><td><strong>First prototype</strong></td><td><strong>≈ 90,000 – 115,000</strong></td></tr></tbody></table><figcaption class="wp-element-caption">1 USD = 50.24 TRY. Off-board items and PCB are estimates.</figcaption></figure>
+<!-- /wp:table -->
+
+<!-- wp:paragraph {"style":{"color":{"background":"#eef4fb"}}} -->
+<p class="has-background" style="background-color:#eef4fb">An honest note: ready-made 10 kW inverters sell for about 35,000–48,000 TRY in Turkey. A single prototype costs 2–3 times that. This project is about learning and leaving an open reference design, not about saving money.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>Most expensive parts</summary><!-- wp:table {"className":"is-style-stripes"} -->
+<figure class="wp-block-table is-style-stripes"><table><thead><tr><th>Qty</th><th>Part</th><th>TRY (excl. VAT)</th></tr></thead><tbody><tr><td>8</td><td>560u/450V</td><td>6.577</td></tr><tr><td>16</td><td>IRFP4468PBF</td><td>4.952</td></tr><tr><td>8</td><td>C6D20065D</td><td>3.372</td></tr><tr><td>4</td><td>C3M0025065K</td><td>3.022</td></tr><tr><td>4</td><td>MGJ2D121505SC</td><td>1.750</td></tr><tr><td>16</td><td>1000u/63V</td><td>1.375</td></tr><tr><td>4</td><td>AMC1351DWV</td><td>1.015</td></tr><tr><td>1</td><td>ACS772LCB-100B</td><td>758</td></tr></tbody></table></figure>
+<!-- /wp:table --></details>
+<!-- /wp:details -->
+
+<!-- wp:heading {"level":2} -->
+<h2 class="wp-block-heading">Downloads</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>All source files are on GitHub: <a href="https://github.com/msyrt-sys/inverter-10kw">github.com/msyrt-sys/inverter-10kw</a>. Issues and contributions welcome.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:file {"href":"/wp-content/uploads/inverter10k/inverter10k-kicad-proje.zip"} -->
+<div class="wp-block-file"><a href="/wp-content/uploads/inverter10k/inverter10k-kicad-proje.zip">KiCad project + generator scripts + docs (Turkish) (2.1 MB)</a><a href="/wp-content/uploads/inverter10k/inverter10k-kicad-proje.zip" class="wp-block-file__button wp-element-button" download>Download</a></div>
+<!-- /wp:file -->
+
+<!-- wp:file {"href":"/wp-content/uploads/inverter10k/inverter10k-gerber.zip"} -->
+<div class="wp-block-file"><a href="/wp-content/uploads/inverter10k/inverter10k-gerber.zip">Gerber and drill files (1.3 MB)</a><a href="/wp-content/uploads/inverter10k/inverter10k-gerber.zip" class="wp-block-file__button wp-element-button" download>Download</a></div>
+<!-- /wp:file -->
+
+<!-- wp:file {"href":"/wp-content/uploads/inverter10k/inverter10k-sema.pdf"} -->
+<div class="wp-block-file"><a href="/wp-content/uploads/inverter10k/inverter10k-sema.pdf">Schematic (PDF) (3.1 MB)</a><a href="/wp-content/uploads/inverter10k/inverter10k-sema.pdf" class="wp-block-file__button wp-element-button" download>Download</a></div>
+<!-- /wp:file -->
+
+<!-- wp:file {"href":"/wp-content/uploads/inverter10k/inverter10k-BOM.csv"} -->
+<div class="wp-block-file"><a href="/wp-content/uploads/inverter10k/inverter10k-BOM.csv">Bill of materials (10 kB)</a><a href="/wp-content/uploads/inverter10k/inverter10k-BOM.csv" class="wp-block-file__button wp-element-button" download>Download</a></div>
+<!-- /wp:file -->
+
+<!-- wp:file {"href":"/wp-content/uploads/inverter10k/inverter10k-maliyet.csv"} -->
+<div class="wp-block-file"><a href="/wp-content/uploads/inverter10k/inverter10k-maliyet.csv">Line-by-line cost (Turkish) (18 kB)</a><a href="/wp-content/uploads/inverter10k/inverter10k-maliyet.csv" class="wp-block-file__button wp-element-button" download>Download</a></div>
+<!-- /wp:file -->
+
+<!-- wp:separator -->
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+<!-- /wp:separator -->
+
+<!-- wp:heading {"level":2} -->
+<h2 class="wp-block-heading">What's next</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Manual routing of the remaining 120 connections and silkscreen cleanup</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Verify every pinout against its datasheet</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Design and measure the HF transformers and output chokes</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>STM32 control firmware (PR current loop, SOGI-PLL) and ESP32 web dashboard</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Low-cost rev 0.2 with LCSC / Chinese second-source parts</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading {"level":2} -->
+<h2 class="wp-block-heading">License</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Open hardware: the hardware design is <a href="https://ohwr.org/cern_ohl_s_v2.txt">CERN-OHL-S-2.0</a>, scripts are <a href="https://opensource.org/license/mit">MIT</a>, documentation and images are <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Anyone who modifies and distributes the design must share the modified sources under the same license. Provided without any warranty.</p>
+<!-- /wp:paragraph -->

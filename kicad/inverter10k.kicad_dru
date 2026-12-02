@@ -1,0 +1,28 @@
+(version 1)
+# --- 10 kW inverter izolasyon kuralları (IEC 62477-1 / IEC 60664-1, OVC II, PD2, CTI>=175) ---
+# SELV (akü) <-> 400V/AC domaini: güçlendirilmiş yalıtım. Hava aralığı >= 6.4 mm,
+# yüzey kaçak yolu bariyer yarıkları ile >= 8 mm.
+(rule "SELV_HV_reinforced"
+  (constraint clearance (min 6.4mm))
+  (condition "A.NetClass == 'HV_*' && B.NetClass != 'HV_*' && B.NetClass != 'PE' && B.NetName != ''"))
+# HV <-> PE: temel yalıtım
+(rule "HV_PE_basic"
+  (constraint clearance (min 3.2mm))
+  (condition "A.NetClass == 'HV_*' && B.NetClass == 'PE'"))
+# HV domainleri arası (<= 450 V fark), dış katman, konformal kaplama varsayımı (IPC-2221 B4 x2)
+(rule "HV_inter_outer"
+  (layer outer)
+  (constraint clearance (min 1.6mm))
+  (condition "A.NetClass == 'HV_*' && B.NetClass == 'HV_*' && A.NetClass != B.NetClass"))
+(rule "HV_inter_inner"
+  (layer inner)
+  (constraint clearance (min 0.8mm))
+  (condition "A.NetClass == 'HV_*' && B.NetClass == 'HV_*' && A.NetClass != B.NetClass"))
+# ACS772 primer iletkeni: IP+ / IP- aynı akım yolu (fark < 1 V)
+(rule "ACS772_primary"
+  (constraint clearance (min 0.5mm))
+  (condition "A.NetName == 'ACO_L' && B.NetName == 'ACO_LS'"))
+# Yüksek akım LV düğümleri (<= 100 V)
+(rule "LV_power"
+  (constraint clearance (min 0.3mm))
+  (condition "A.NetClass == 'LV_POWER' && B.NetClass == 'LV_POWER' && A.NetName != B.NetName"))

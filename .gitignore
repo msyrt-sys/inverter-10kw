@@ -1,0 +1,23 @@
+# KiCad yerel/geçici dosyaları
+*.kicad_prl
+*-backups/
+fp-info-cache
+_autosave-*
+*.lck
+\#auto_saved_files#
+
+# Freerouting (jar ~64 MB; README'deki bağlantıdan indirin) ve ara dosyalar
+tools/freerouting/
+
+# Python
+__pycache__/
+*.pyc
+
+# Üretilmiş arşivler (gen_web.py ile yeniden üretilir)
+web/*.zip
+web/wordpress/media/*.zip
+
+# Editör / yerel araç ayarları
+.claude/
+.vscode/
+.idea/

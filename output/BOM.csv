@@ -1,0 +1,141 @@
+Adet,Değer,Açıklama,Üretici/Parça No,Footprint,Referanslar
+1,ESP_BOOT,Buton,,SW_SPST_TL3342,SW3
+1,ESP_RST,Buton,,SW_SPST_TL3342,SW2
+1,RUN,Buton,,SW_SPST_TL3342,SW1
+1,Buzzer 5V,Manyetik buzzer,,Buzzer_12x9.5RM7.6,BZ1
+39,100n,Kondansatör,,C_0603_1608Metric,C17 C24 C28 C40 C44 C60 C62 C65 C71 C76 C80 C82 C87 C91 C100 C102 C103 C105 C111 C113 C117 C119 C139 C141 C142 C143 C144 C145 C147 C149 C152 C153 C154 C155 C156 C158 C160 C161 C162
+2,100n/1kV,Kondansatör,,C_1812_4532Metric,C96 C97
+3,100n/630V,Kondansatör,,C_1812_4532Metric,C34 C50 C64
+2,10n,Kondansatör,,C_0603_1608Metric,C124 C129
+2,10p,Kondansatör,,C_0603_1608Metric,C150 C151
+1,10u,Kondansatör,,C_0805_2012Metric,C137
+1,10u/25V,Kondansatör,,C_0805_2012Metric,C66
+9,10u/25V,Kondansatör,,C_1206_3216Metric,C73 C74 C77 C78 C84 C85 C88 C89 C134
+13,1n,Kondansatör,,C_0603_1608Metric,C18 C31 C47 C59 C63 C101 C106 C109 C110 C114 C115 C116 C120
+2,1n/1kV,Kondansatör,C0G 1kV 1812,C_1812_4532Metric,C32 C48
+11,1u,Kondansatör,,C_0603_1608Metric,C61 C69 C70 C72 C83 C104 C112 C118 C140 C148 C159
+4,1u/100V,Kondansatör,X7R 100V (bootstrap),C_1206_3216Metric,C25 C29 C41 C45
+2,1u/100V,Kondansatör,,C_1206_3216Metric,C127 C132
+6,1u/25V,Kondansatör,,C_0805_2012Metric,C23 C27 C39 C43 C81 C92
+4,1u/50V,Kondansatör,,C_0805_2012Metric,C75 C79 C86 C90
+2,2.2n,Kondansatör,,C_0603_1608Metric,C123 C128
+2,2.2n/1kV,Kondansatör,,C_1812_4532Metric,C33 C49
+2,2.2u/100V,Kondansatör,,C_1210_3225Metric,C121 C122
+4,22u,Kondansatör,,C_1206_3216Metric,C135 C136 C138 C157
+6,22u/25V,Kondansatör,,C_1210_3225Metric,C67 C68 C125 C126 C130 C131
+1,3.3n,Kondansatör,,C_0603_1608Metric,C133
+4,4.7n/200V,Kondansatör,,C_1206_3216Metric,C26 C30 C42 C46
+1,4.7u,Kondansatör,,C_0805_2012Metric,C146
+16,1000u/63V,Elektrolitik kondansatör,"Nichicon UHW1J102MHD (low-ESR, 2.9A rpl)",CP_Radial_D18.0mm_P7.50mm,C1 C2 C3 C4 C5 C6 C7 C8 C9 C10 C11 C12 C13 C14 C15 C16
+2,2.2n Y1,Y1,Y1 300VAC,C_Disc_D10.5mm_W5.0mm_P10.00mm,C107 C108
+3,2.2u/630V,Film DC-link,KEMET C4AQ / WIMA MKP4 2.2uF 630V,C_Rect_L31.5mm_W15.0mm_P27.50mm_MKS4,C93 C94 C95
+8,4.7u/100V,Film kondansatör,EPCOS B32524Q1475 / WIMA MKS4,C_Rect_L26.5mm_W10.5mm_P22.50mm_MKS4,C19 C20 C21 C22 C35 C36 C37 C38
+2,4.7u/310VAC X2,X2 film,KEMET R46KR447050M1M (X2),C_Rect_L31.5mm_W15.0mm_P27.50mm_MKS4,C98 C99
+8,560u/450V,Elektrolitik kondansatör,Nichicon LGU2W561MELB (560uF 450V snap-in),CP_Radial_D35.0mm_P10.00mm_SnapIn,C51 C52 C53 C54 C55 C56 C57 C58
+1,HMI,HMI paneli (I2C LCD + 3 buton),,IDC-Header_2x05_P2.54mm_Vertical,J42
+1,CT_A,Primer akım trafosu A (1:100),,JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,J8
+1,CT_B,Primer akım trafosu B (1:100),,JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,J15
+1,FAN1,4-pin PWM fan,,JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,J34
+1,FAN2,4-pin PWM fan,,JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,J35
+1,IBAT_HALL,Harici Hall akım sensörü (LEM HTFS 400-P),,JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,J5
+1,NTC1,NTC DC-DC soğutucu,,JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,J30
+1,NTC2,NTC inverter soğutucu,,JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,J31
+1,NTC3,NTC trafo,,JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,J32
+1,NTC4,NTC ortam,,JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,J33
+1,ON/OFF,Uzak açma/kapama anahtarı,,JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,J28
+1,SWD,Cortex Debug 10-pin,,PinHeader_2x05_P1.27mm_Vertical_SMD,J29
+1,485_TERM,Sonlandırma jumper,,PinHeader_1x02_P2.54mm_Vertical,J40
+1,CAN_TERM,Sonlandırma jumper,,PinHeader_1x02_P2.54mm_Vertical,J38
+1,BMS,"BMS portu (CAN 4/5, RS485 7/8) — Pylontech uyumlu",,RJ45_Amphenol_54602-x08_Horizontal,J39
+1,USB-C,USB Type-C 2.0,,USB_C_Receptacle_HRO_TYPE-C-31-M-12,J37
+4,MGJ2D121505SC,2W izoleli DC-DC +15/-5V (SiC),Murata MGJ2D121505SC,Converter_DCDC_Murata_MGJ2DxxxxxxSC_THT,PS1 PS2 PS3 PS4
+1,8MHz,Kristal 8MHz,ABM8-8.000MHZ-B2-T,Crystal_SMD_3225-4Pin_3.2x2.5mm,Y1
+2,1N4148W,Diyot,,D_SOD-123,D14 D27
+1,SMBJ64A,Diyot,SMBJ64A TVS,D_SMB,D15
+1,SS14,Diyot,,D_SMA,D24
+3,SS16,Diyot,,D_SMA,D20 D21 D22
+1,US1M,Diyot,US1M 1000V 1A ultrafast,D_SMB,D13
+1,1A,SMD sigorta,Littelfuse 0466001 (63V),Fuse_1206_3216Metric,F1
+1,1mH,Bobin,Bourns SRR1260-102M,L_Bourns_SRR1260,L1
+1,2.2u,Bobin,Bourns SRN8040TA-2R2,L_Bourns_SRN8040TA,L4
+2,47u,Bobin,Bourns SRR1260-470M,L_Bourns_SRR1260,L2 L3
+1,600R@100M,Bobin,BLM18PG601,L_0603_1608Metric,L5
+1,LED_FLT,LED kırmızı,,LED_0603_1608Metric,D18
+1,LED_GRID,LED sarı,,LED_0603_1608Metric,D19
+1,LED_RUN,LED yeşil,,LED_0603_1608Metric,D17
+1,PWR,LED yeşil,,LED_0603_1608Metric,D16
+1,WIFI,LED mavi,,LED_0603_1608Metric,D23
+1,ACO_L,Çıkış şoku L1 çıkış (faz),,MountingHole_5.3mm_M5_Pad,J21
+1,ACO_LS,AC çıkış L (230V) — harici çıkış kontaktörüne,,MountingHole_6.4mm_M6_Pad,J24
+1,ACO_N,Çıkış şoku L2 çıkış (nötr),,MountingHole_5.3mm_M5_Pad,J23
+1,ACO_N,AC çıkış N,,MountingHole_6.4mm_M6_Pad,J25
+2,BAT+,Akü + (B köprüsü) M8 bara bağlantısı,,MountingHole_8.4mm_M8_Pad,J1 J4
+2,GND,Akü - (B köprüsü) M8 bara bağlantısı,,MountingHole_8.4mm_M8_Pad,J2 J3
+1,HS1_SW,Çıkış şoku L1 giriş (köprü kolu 1),,MountingHole_5.3mm_M5_Pad,J20
+1,HS2_SW,Çıkış şoku L2 giriş (köprü kolu 2),,MountingHole_5.3mm_M5_Pad,J22
+1,HTA_1,Trafo A sekonder uç 1 (M5),,MountingHole_5.3mm_M5_Pad,J9
+1,HTA_2,Trafo A sekonder uç 2 (M5),,MountingHole_5.3mm_M5_Pad,J10
+1,HTB_1,Trafo B sekonder uç 1 (M5),,MountingHole_5.3mm_M5_Pad,J16
+1,HTB_2,Trafo B sekonder uç 2 (M5),,MountingHole_5.3mm_M5_Pad,J17
+2,HVB_BUS,Çıkış şoku A çıkış -> 400V bara (M5),,MountingHole_5.3mm_M5_Pad,J12 J19
+1,HVB_RA,Çıkış şoku A giriş (M5) — 150uH/15A kart dışı,,MountingHole_5.3mm_M5_Pad,J11
+1,HVB_RB,Çıkış şoku B giriş (M5) — 150uH/15A kart dışı,,MountingHole_5.3mm_M5_Pad,J18
+3,M3 PE,Montaj deliği (PE),,MountingHole_3.2mm_M3_Pad,H4 H5 H6
+1,PA_SW1,Trafo A primer uç 1 (M6),,MountingHole_6.4mm_M6_Pad,J6
+1,PA_SW2,Trafo A primer uç 2 (M6),,MountingHole_6.4mm_M6_Pad,J7
+1,PB_SW1,Trafo B primer uç 1 (M6),,MountingHole_6.4mm_M6_Pad,J13
+1,PB_SW2,Trafo B primer uç 2 (M6),,MountingHole_6.4mm_M6_Pad,J14
+1,PE,PE koruma toprağı (şasi),,MountingHole_6.4mm_M6_Pad,J26
+1,TPS62130RGT,3A senkron buck,TI TPS62130RGTR,QFN-16-1EP_3x3mm_P0.5mm_EP1.75x1.75mm,U16
+1,STM32G474RET6,"Cortex-M4F 170MHz, HRTIM 184ps",ST STM32G474RET6,LQFP-64_10x10mm_P0.5mm,U18
+2,LM5164DDA,100V 1A senkron buck,TI LM5164DDAR,SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm,U14 U15
+1,TCAN1042VDR,CAN FD alıcı-verici,TI TCAN1042VDRQ1,SOIC-8_3.9x4.9mm_P1.27mm,U21
+1,THVD1450DR,RS485 alıcı-verici,TI THVD1450DR,SOIC-8_3.9x4.9mm_P1.27mm,U22
+2,UCC21520DW,İzoleli çift kanal kapı sürücü,TI UCC21520DWR (5.7kVrms güçlendirilmiş),SOIC-16W_7.5x10.3mm_P1.27mm,U8 U9
+4,UCC27211DDA,120V 4A yarım köprü sürücü,TI UCC27211DDAR,SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm,U1 U2 U3 U4
+1,AMS1117-3.3,3.3V 1A LDO,AMS1117-3.3,SOT-223-3_TabPin2,U17
+6,AO3400A,N-MOSFET 30V 5.7A,AO3400A,SOT-23,Q21 Q22 Q23 Q24 Q25 Q26
+4,BAT54S,Çift Schottky,BAT54S,SOT-23,D1 D2 D7 D8
+1,L78L05ACU,5V 100mA LDO,ST L78L05ACUTR,SOT-89-3,U7
+1,PESD2CAN,CAN ESD,Nexperia PESD2CAN,SOT-23,D25
+1,SM712,RS485 TVS,Semtech SM712,SOT-23,D26
+1,USBLC6-2SC6,USB ESD,ST USBLC6-2SC6,SOT-23-6,U20
+4,C3M0025065K,SiC MOSFET TO-247-4,"Wolfspeed C3M0025065K (650V 25mOhm SiC, Kelvin)",TO-247-4_Vertical,Q17 Q18 Q19 Q20
+8,C6D20065D,SiC Schottky diyot,Wolfspeed C6D20065D (650V 20A SiC Schottky),TO-247-2_Vertical,D3 D4 D5 D6 D9 D10 D11 D12
+16,IRFP4468PBF,N-MOSFET 100V TO-247,Infineon IRFP4468PBF (100V 2.6mOhm 195A),TO-247-3_Vertical,Q1 Q2 Q3 Q4 Q5 Q6 Q7 Q8 Q9 Q10 Q11 Q12 Q13 Q14 Q15 Q16
+1,ESP32-S3-WROOM-1U-N8R8,WiFi/BLE modül,Espressif ESP32-S3-WROOM-1U-N8R8 (harici anten),ESP32-S3-WROOM-1U,U19
+1,0R,Direnç,,R_0603_1608Metric,R129
+6,100R,Direnç,,R_0603_1608Metric,R29 R55 R67 R91 R102 R113
+12,100k,Direnç,,R_0603_1608Metric,R114 R116 R119 R121 R125 R126 R141 R144 R145 R146 R147 R162
+2,10R,Direnç,burden 1%,R_0603_1608Metric,R28 R54
+47,10k,Direnç,,R_0603_1608Metric,R2 R3 R7 R9 R11 R13 R15 R17 R19 R21 R22 R23 R25 R26 R33 R35 R37 R39 R41 R43 R45 R47 R48 R49 R51 R52 R73 R75 R77 R78 R80 R82 R84 R85 R86 R115 R118 R120 R123 R128 R133 R134 R139 R142 R148 R149 R155
+6,10k,Direnç,0.1%,R_0603_1608Metric,R87 R88 R135 R136 R137 R138
+2,120R,Direnç,,R_1206_3216Metric,R156 R159
+1,13k,Direnç,,R_0603_1608Metric,R69
+8,1M,Direnç,,R_1206_3216Metric,R103 R104 R105 R106 R108 R109 R110 R111
+10,1k,Direnç,,R_0603_1608Metric,R89 R90 R130 R131 R132 R140 R143 R150 R151 R152
+1,200k,Direnç,,R_1206_3216Metric,R1
+3,20k,Direnç,,R_0603_1608Metric,R4 R76 R83
+1,20k,Direnç,0.1% 25ppm,R_0603_1608Metric,R66
+4,20k,Direnç,0.1%,R_0603_1608Metric,R96 R101 R107 R112
+1,2k05,Direnç,,R_0603_1608Metric,R70
+2,2k2,Direnç,,R_0603_1608Metric,R71 R127
+16,3R3,Direnç,1206 1%,R_1206_3216Metric,R6 R8 R10 R12 R14 R16 R18 R20 R32 R34 R36 R38 R40 R42 R44 R46
+4,47R/2W,Direnç,,R_2512_6332Metric,R30 R31 R56 R57
+12,499k,Direnç,,R_1206_3216Metric,R62 R63 R64 R65 R92 R93 R94 R95 R97 R98 R99 R100
+4,4R7,Direnç,,R_1206_3216Metric,R72 R74 R79 R81
+4,4R7/2W,Direnç,,R_2512_6332Metric,R24 R27 R50 R53
+2,4k7,Direnç,,R_0603_1608Metric,R160 R161
+1,536k,Direnç,,R_0603_1608Metric,R124
+2,5k1,Direnç,,R_0603_1608Metric,R153 R154
+2,680R,Direnç,,R_0603_1608Metric,R157 R158
+2,86k6,Direnç,,R_0603_1608Metric,R117 R122
+1,10R/fusible,Direnç,Fusible flameproof 1W,R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal,R68
+4,150k/1W,Direnç,,R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal,R58 R59 R60 R61
+1,ACS772LCB-100B,±100A Hall akım sensörü,Allegro ACS772LCB-100B-PFF-T,Allegro_CB_PFF,U10
+1,CONTACTORS,Çıkış / bypass / ön-şarj kontaktör bobinleri (12V),,"TerminalBlock_Phoenix_MKDS-1,5-6-5.08_1x06_P5.08mm_Horizontal",J36
+1,GRID_SENSE,"Şebeke/jeneratör algılama girişi (L, N)",,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",J27
+1,RS485,RS485 Modbus (sayaç / SCADA),,"TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal",J41
+1,S14K275,Varistör 275VAC,EPCOS S14K275,RV_Disc_D12mm_W4.2mm_P7.5mm,RV1
+4,AMC1351DWV,İzoleli gerilim yükselteci,"TI AMC1351DWV (±5V giriş, güçlendirilmiş izolasyon)",SOIC-8W_DWV_5.85x7.5mm_P1.27mm,U5 U11 U12 U13
+1,LNK306DG,LinkSwitch-TN 700V,Power Integrations LNK306DG-TL,SO-8C_PowerIntegrations,U6

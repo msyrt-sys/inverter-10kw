@@ -1,0 +1,227 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>10 kW Saf Sinüs Akıllı İnverter — Açık Donanım PCB Tasarımı</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@wordpress/block-library@9/build-style/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@wordpress/block-library@9/build-style/theme.css">
+<style>body{font-family:system-ui,Segoe UI,Arial,sans-serif;line-height:1.65;color:#1b2733;background:#fff;margin:0}
+main{max-width:860px;margin:0 auto;padding:24px 16px 80px}h1{font-size:2rem;line-height:1.25}img{max-width:100%;height:auto}
+.wp-block-table table{width:100%;border-collapse:collapse}.wp-block-table td,.wp-block-table th{border:1px solid #ddd;padding:.45em .7em}
+p.has-background{padding:1em 1.25em;border-radius:4px}figure{margin:1.5em 0}
+.onizleme{background:#fff7d6;border:1px dashed #b7950b;padding:.6em 1em;font-size:.85rem}</style></head>
+<body><main><p class="onizleme">Yerel önizleme — WordPress'te temanızın stiliyle görünür. / Local preview — on WordPress it uses your theme.</p>
+<h1>10 kW Saf Sinüs Akıllı İnverter — Açık Donanım PCB Tasarımı</h1>
+<!-- wp:paragraph -->
+<p><a href="onizleme-en.html">🇬🇧 English version →</a></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>48 V aküden 230 V / 50 Hz saf sinüs üreten, WiFi ile izlenebilen 10 kW'lık bir inverterin güç ve kontrol kartını sıfırdan tasarladım. Şema, 4 katmanlı PCB, izolasyon kuralları, Gerber dosyaları ve Türkiye fiyatlarıyla maliyet analizi aşağıda; tüm KiCad dosyaları indirilebilir.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"style":{"color":{"background":"#fdecea"}}} -->
+<p class="has-background" style="background-color:#fdecea"><strong>⚠️ Güvenlik uyarısı:</strong> Bu kartta 400 V DC ve 230 V AC bulunur; ikisi de öldürücüdür. 48 V tarafında ise yüzlerce amperlik kısa devre akımı vardır. Bu bir <strong>mühendislik taslağıdır (rev 0.1)</strong>, üretime hazır değildir. Yüksek gerilim deneyiminiz yoksa üretmeyin.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"sizeSlug":"full","linkDestination":"media"} -->
+<figure class="wp-block-image size-full"><a href="media/blok-semasi-tr.png"><img src="media/blok-semasi-tr.png" alt="Blok şeması: yeşil bölge dokunulabilir 48 V tarafı, kırmızı bölge 400 V / 230 V tarafı."/></a><figcaption class="wp-element-caption">Blok şeması: yeşil bölge dokunulabilir 48 V tarafı, kırmızı bölge 400 V / 230 V tarafı.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading {"level":2} -->
+<h2 class="wp-block-heading">Özellikler</h2>
+<!-- /wp:heading -->
+
+<!-- wp:table {"className":"is-style-stripes"} -->
+<figure class="wp-block-table is-style-stripes"><table><tbody><tr><td>Sürekli çıkış gücü</td><td>10 kW</td></tr><tr><td>Çıkış</td><td>230 V AC ±%2, 50 Hz, THD &lt; %3</td></tr><tr><td>DC giriş</td><td>48 V LiFePO4 (16S), 42–58,4 V</td></tr><tr><td>Maks. giriş akımı</td><td>≈ 256 A</td></tr><tr><td>Hedef verim</td><td>%93</td></tr><tr><td>İzolasyon</td><td>Akü ↔ 400 V tarafı güçlendirilmiş yalıtım</td></tr><tr><td>Kontrol</td><td>STM32G474 (HRTIM, 184 ps PWM çözünürlüğü)</td></tr><tr><td>Akıllı arayüz</td><td>ESP32-S3: WiFi, BLE, kablosuz güncelleme (OTA)</td></tr><tr><td>Haberleşme</td><td>CAN (BMS), RS485 Modbus, USB-C, LCD + buton paneli</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:heading {"level":2} -->
+<h2 class="wp-block-heading">Mimari</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Akü gerilimi önce iki adet 5 kW'lık faz kaydırmalı tam köprü (PSFB) DC-DC ile yüksek frekanslı trafolar üzerinden 400 V DC baraya çıkarılır. Bu baradan SiC MOSFET'li tam köprü, 20 kHz unipolar SPWM ile sinüs üretir; LC filtre çıkışı temizler. Akü tarafı (SELV) ile yüksek gerilim tarafını yalnızca trafolar, izoleli kapı sürücüleri (UCC21520) ve izoleli ölçüm yükselteçleri (AMC1351) geçer.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":2} -->
+<h2 class="wp-block-heading">PCB</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>420 × 250 mm, 4 katman (dış 3 oz, iç 2 oz önerilir), 463 parça</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Sol yarı akü tarafı: 16× IRFP4468 MOSFET, 16× 1000 µF, STM32 + ESP32 kontrol bölgesi</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Sağ yarı yüksek gerilim: 8× 560 µF / 450 V bara, SiC doğrultucular ve SiC inverter köprüsü</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Ortada frezelenmiş yarıklı izolasyon bariyeri: en az 6,4 mm hava aralığı, ≥ 8 mm yüzey kaçak yolu</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Güç akımları bakır bölgeler (zone) ile taşınır; sinyaller Freerouting ile otomatik yönlendirildi</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:image {"sizeSlug":"full","linkDestination":"media"} -->
+<figure class="wp-block-image size-full"><a href="media/pcb-ust-katman.jpg"><img src="media/pcb-ust-katman.jpg" alt="Üst katman (F.Cu): soldaki geniş bakır bölgeler akü ve anahtarlama düğümleri, sağda 400 V bara."/></a><figcaption class="wp-element-caption">Üst katman (F.Cu): soldaki geniş bakır bölgeler akü ve anahtarlama düğümleri, sağda 400 V bara.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:gallery {"columns":2,"imageCrop":false,"linkTo":"media"} -->
+<figure class="wp-block-gallery has-nested-images columns-2"><!-- wp:image {"sizeSlug":"large","linkDestination":"media"} -->
+<figure class="wp-block-image size-large"><a href="media/pcb-alt-katman.jpg"><img src="media/pcb-alt-katman.jpg" alt="Alt katman (B.Cu)"/></a><figcaption class="wp-element-caption">Alt katman (B.Cu)</figcaption></figure>
+<!-- /wp:image -->
+<!-- wp:image {"sizeSlug":"large","linkDestination":"media"} -->
+<figure class="wp-block-image size-large"><a href="media/pcb-ic-katman-1.jpg"><img src="media/pcb-ic-katman-1.jpg" alt="İç katman 1: GND / HVG_GND düzlemleri"/></a><figcaption class="wp-element-caption">İç katman 1: GND / HVG_GND düzlemleri</figcaption></figure>
+<!-- /wp:image -->
+<!-- wp:image {"sizeSlug":"large","linkDestination":"media"} -->
+<figure class="wp-block-image size-large"><a href="media/pcb-ic-katman-2.jpg"><img src="media/pcb-ic-katman-2.jpg" alt="İç katman 2: BAT+ / +3V3 / 400 V bara"/></a><figcaption class="wp-element-caption">İç katman 2: BAT+ / +3V3 / 400 V bara</figcaption></figure>
+<!-- /wp:image -->
+<!-- wp:image {"sizeSlug":"large","linkDestination":"media"} -->
+<figure class="wp-block-image size-large"><a href="media/pcb-detay-izolasyon.jpg"><img src="media/pcb-detay-izolasyon.jpg" alt="İzolasyon bariyeri: UCC21520 ve AMC1351 yarığın üzerinde"/></a><figcaption class="wp-element-caption">İzolasyon bariyeri: UCC21520 ve AMC1351 yarığın üzerinde</figcaption></figure>
+<!-- /wp:image -->
+<!-- wp:image {"sizeSlug":"large","linkDestination":"media"} -->
+<figure class="wp-block-image size-large"><a href="media/pcb-detay-kontrol.jpg"><img src="media/pcb-detay-kontrol.jpg" alt="Kontrol bölgesi ve konnektörler"/></a><figcaption class="wp-element-caption">Kontrol bölgesi ve konnektörler</figcaption></figure>
+<!-- /wp:image --></figure>
+<!-- /wp:gallery -->
+
+<!-- wp:heading {"level":2} -->
+<h2 class="wp-block-heading">Şema</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Şema 9 hiyerarşik sayfadan oluşur. Şema ile PCB'nin netlistleri birebir aynıdır (otomatik doğrulandı).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:gallery {"columns":2,"imageCrop":false,"linkTo":"media"} -->
+<figure class="wp-block-gallery has-nested-images columns-2"><!-- wp:image {"sizeSlug":"large","linkDestination":"media"} -->
+<figure class="wp-block-image size-large"><a href="media/sema-kok.jpg"><img src="media/sema-kok.jpg" alt="Kök sayfa"/></a><figcaption class="wp-element-caption">Kök sayfa</figcaption></figure>
+<!-- /wp:image -->
+<!-- wp:image {"sizeSlug":"large","linkDestination":"media"} -->
+<figure class="wp-block-image size-large"><a href="media/sema-dcdc-a.jpg"><img src="media/sema-dcdc-a.jpg" alt="DC-DC A (PSFB)"/></a><figcaption class="wp-element-caption">DC-DC A (PSFB)</figcaption></figure>
+<!-- /wp:image -->
+<!-- wp:image {"sizeSlug":"large","linkDestination":"media"} -->
+<figure class="wp-block-image size-large"><a href="media/sema-sic-inverter.jpg"><img src="media/sema-sic-inverter.jpg" alt="SiC inverter köprüsü"/></a><figcaption class="wp-element-caption">SiC inverter köprüsü</figcaption></figure>
+<!-- /wp:image -->
+<!-- wp:image {"sizeSlug":"large","linkDestination":"media"} -->
+<figure class="wp-block-image size-large"><a href="media/sema-stm32.jpg"><img src="media/sema-stm32.jpg" alt="STM32G474 kontrol"/></a><figcaption class="wp-element-caption">STM32G474 kontrol</figcaption></figure>
+<!-- /wp:image --></figure>
+<!-- /wp:gallery -->
+
+<!-- wp:heading {"level":2} -->
+<h2 class="wp-block-heading">Nasıl tasarlandı</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Tasarım, tek bir Python dosyasında (<code>design.py</code>) netlist ve yerleşim olarak tanımlandı; şema, PCB, BOM ve maliyet tablosu bu dosyadan otomatik üretiliyor. İzolasyon için özel KiCad DRC kuralları yazıldı. Sinyal yönlendirmesini Freerouting yaptı; kurallarımızı ihlal eden izler otomatik söküldü.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>Teknik ayrıntılar: güç katı hesapları</summary><!-- wp:table {"className":"is-style-stripes"} -->
+<figure class="wp-block-table is-style-stripes"><table><thead><tr><th>Büyüklük</th><th>Değer</th></tr></thead><tbody><tr><td>DC-DC MOSFET başına RMS akım</td><td>≈ 45 A → ≈ 9 W iletim kaybı</td></tr><tr><td>Trafo oranı</td><td>400 / (42 × 0,86) ≈ 11 → 2:22 sarım, PQ65/50 N97</td></tr><tr><td>Bara dalgalanması (100 Hz)</td><td>ΔV ≈ 17,8 V (%4,4)</td></tr><tr><td>İnverter çıkış akımı</td><td>43,5 A RMS, 61,5 A tepe</td></tr><tr><td>LC filtre</td><td>f<sub>c</sub> ≈ 1,84 kHz, akım dalgalanması ≈ 3,1 A<sub>pp</sub></td></tr><tr><td>SiC iletim kaybı</td><td>≈ 33 W / anahtar (15 mΩ sürüm önerilir)</td></tr></tbody></table></figure>
+<!-- /wp:table --></details>
+<!-- /wp:details -->
+
+<!-- wp:heading {"level":2} -->
+<h2 class="wp-block-heading">Durum ve doğrulama</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>✅ İzolasyon ve aralık DRC'si: <strong>0 ihlal</strong></li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>✅ Şema ↔ PCB netlistleri birebir aynı</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>🟡 Bağlantıların ≈ %83'ü yönlendirildi; 120 bağlantı elle çizilmeyi bekliyor</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>🟡 Entegre bacak dizilimleri bellekten girildi, datasheet'lerle doğrulanmalı</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>❌ Trafo/şok tasarımı, ısıl test, yazılım ve güvenlik testleri henüz yapılmadı</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading {"level":2} -->
+<h2 class="wp-block-heading">Maliyet (Türkiye, Kasım 2026)</h2>
+<!-- /wp:heading -->
+
+<!-- wp:table {"className":"is-style-stripes"} -->
+<figure class="wp-block-table is-style-stripes"><table><thead><tr><th>Kalem</th><th>TL</th></tr></thead><tbody><tr><td>Kart üstü parçalar (vergi, gümrük, müşavir dahil)</td><td>≈ 39.129</td></tr><tr><td>PCB üretimi (4 katman, 5 adet)</td><td>≈ 18.000 – 30.000</td></tr><tr><td>Kart dışı: trafolar, şoklar, soğutucu, kontaktörler, kutu</td><td>≈ 30.000 – 45.000</td></tr><tr><td><strong>İlk prototip</strong></td><td><strong>≈ 90.000 – 115.000</strong></td></tr></tbody></table><figcaption class="wp-element-caption">1 USD = 50,24 TL. Kart dışı kalemler ve PCB tahmindir.</figcaption></figure>
+<!-- /wp:table -->
+
+<!-- wp:paragraph {"style":{"color":{"background":"#eef4fb"}}} -->
+<p class="has-background" style="background-color:#eef4fb">Dürüst bir not: Piyasada hazır 10 kW inverterler yaklaşık 35.000–48.000 TL'ye satılıyor. Tek prototip bunun 2–3 katına mal oluyor. Bu proje para kazandırmak için değil, öğrenmek ve açık bir referans tasarım bırakmak için.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>En pahalı parçalar</summary><!-- wp:table {"className":"is-style-stripes"} -->
+<figure class="wp-block-table is-style-stripes"><table><thead><tr><th>Adet</th><th>Parça</th><th>TL (vergisiz)</th></tr></thead><tbody><tr><td>8</td><td>560u/450V</td><td>6.577</td></tr><tr><td>16</td><td>IRFP4468PBF</td><td>4.952</td></tr><tr><td>8</td><td>C6D20065D</td><td>3.372</td></tr><tr><td>4</td><td>C3M0025065K</td><td>3.022</td></tr><tr><td>4</td><td>MGJ2D121505SC</td><td>1.750</td></tr><tr><td>16</td><td>1000u/63V</td><td>1.375</td></tr><tr><td>4</td><td>AMC1351DWV</td><td>1.015</td></tr><tr><td>1</td><td>ACS772LCB-100B</td><td>758</td></tr></tbody></table></figure>
+<!-- /wp:table --></details>
+<!-- /wp:details -->
+
+<!-- wp:heading {"level":2} -->
+<h2 class="wp-block-heading">İndirmeler</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Tüm kaynak dosyalar GitHub'da: <a href="https://github.com/msyrt-sys/inverter-10kw">github.com/msyrt-sys/inverter-10kw</a>. Hata bildirimi ve katkılara açık.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:file {"href":"media/inverter10k-kicad-proje.zip"} -->
+<div class="wp-block-file"><a href="media/inverter10k-kicad-proje.zip">KiCad projesi + üretici betikler + dokümanlar (2.1 MB)</a><a href="media/inverter10k-kicad-proje.zip" class="wp-block-file__button wp-element-button" download>İndir</a></div>
+<!-- /wp:file -->
+
+<!-- wp:file {"href":"media/inverter10k-gerber.zip"} -->
+<div class="wp-block-file"><a href="media/inverter10k-gerber.zip">Gerber ve delik dosyaları (1.3 MB)</a><a href="media/inverter10k-gerber.zip" class="wp-block-file__button wp-element-button" download>İndir</a></div>
+<!-- /wp:file -->
+
+<!-- wp:file {"href":"media/inverter10k-sema.pdf"} -->
+<div class="wp-block-file"><a href="media/inverter10k-sema.pdf">Şema (PDF) (3.1 MB)</a><a href="media/inverter10k-sema.pdf" class="wp-block-file__button wp-element-button" download>İndir</a></div>
+<!-- /wp:file -->
+
+<!-- wp:file {"href":"media/inverter10k-BOM.csv"} -->
+<div class="wp-block-file"><a href="media/inverter10k-BOM.csv">Malzeme listesi (BOM) (10 kB)</a><a href="media/inverter10k-BOM.csv" class="wp-block-file__button wp-element-button" download>İndir</a></div>
+<!-- /wp:file -->
+
+<!-- wp:file {"href":"media/inverter10k-maliyet.csv"} -->
+<div class="wp-block-file"><a href="media/inverter10k-maliyet.csv">Satır satır maliyet (18 kB)</a><a href="media/inverter10k-maliyet.csv" class="wp-block-file__button wp-element-button" download>İndir</a></div>
+<!-- /wp:file -->
+
+<!-- wp:separator -->
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+<!-- /wp:separator -->
+
+<!-- wp:heading {"level":2} -->
+<h2 class="wp-block-heading">Sırada ne var</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Kalan 120 bağlantının elle yönlendirilmesi ve serigrafi düzeni</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Pin dizilimlerinin datasheet doğrulaması</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>HF trafo ve çıkış şoklarının tasarımı ve ölçümü</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>STM32 kontrol yazılımı (PR akım döngüsü, SOGI-PLL) ve ESP32 web paneli</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>LCSC/Çin muadilleriyle düşük maliyetli rev 0.2</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading {"level":2} -->
+<h2 class="wp-block-heading">Lisans</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Açık donanım: donanım tasarımı <a href="https://ohwr.org/cern_ohl_s_v2.txt">CERN-OHL-S-2.0</a>, betikler <a href="https://opensource.org/license/mit">MIT</a>, dokümanlar ve görseller <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.tr">CC BY-SA 4.0</a>. Tasarımı değiştirip dağıtan herkes, değiştirilmiş kaynak dosyalarını da aynı lisansla paylaşmalıdır. Tasarım hiçbir garanti olmaksızın sunulur.</p>
+<!-- /wp:paragraph -->
+
+</main></body></html>
